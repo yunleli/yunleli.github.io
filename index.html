@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100c16">
+  <title>Yunle Li</title>
+  <meta name="robots" content="noindex, noarchive">
+  <meta name="description" content="Hi, I’m Yunle Li. Come meet my desk companion Anne, take a look inside a tiny iron house, and find out what I get up to on two wheels.">
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="preload" as="image" href="assets/images/feedback.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/fonts/bodoni.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/cormorant-i.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="assets/exhale.js"></script>
+  <script defer src="assets/anne.js"></script>
+  <script defer src="model-view.js"></script>
+  <script defer src="flower.js"></script>
+  <script defer src="anne.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0C21.8 16.4 23.6 18.2 40 20 23.6 21.8 21.8 23.6 20 40 18.2 23.6 16.4 21.8 0 20 16.4 18.2 18.2 16.4 20 0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 16H28M18 6l10 10-10 10"/></symbol>
+    <symbol id="close" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.4" d="m6 6 20 20M6 26 26 6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></g></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="intro" aria-hidden="true"><div><img src="assets/monogram.svg" alt=""><i></i></div></div>
+  <header class="masthead">
+    <div class="top">
+      <a href="#home" class="logo" aria-label="Yunle Li"><img src="assets/monogram.svg" alt="" width="64" height="49"></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About me</a>
+        <a href="#activities">Activities</a>
+        <a href="#portfolio">Projects</a>
+        <a href="#life">My life</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">
+          <i></i><i></i><i></i><i></i><i></i><span class="micro">Sound off</span>
+        </button>
+        <button type="button" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+    <div class="read-progress"></div>
+  </header>
+  <main id="main">
+    <section id="home" aria-labelledby="cover-title">
+      <div class="sky" aria-hidden="true">
+        <div class="fog"></div>
+        <div class="photos"></div>
+        <div class="vignette"></div>
+        <canvas id="dust"></canvas>
+      </div>
+      <div class="cover-copy">
+        <h1 id="cover-title">
+          <span class="greeting">Hi, I’m <i></i><svg aria-hidden="true"><use href="#star"/></svg></span>
+          <span class="name">Yunle <em>Li</em></span>
+        </h1>
+        <p class="subtitle"></p>
+        <div class="wing" aria-hidden="true"><img src="assets/images/butterfly.webp" alt="" width="510" height="510"></div>
+        <svg class="orbit" viewBox="0 0 560 260" aria-hidden="true">
+          <path d="M59 146C-25 87 409 45 510 89Q566 119 367 141" fill="none" stroke="currentColor" stroke-width=".86" pathLength="1"/>
+          <use href="#star" width="22" height="22" x="50" y="105"/><use href="#star" width="10" height="10" x="365" y="136"/>
+        </svg>
+        <svg class="shine" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+      <div class="cover-foot">
+        <a class="scroll-link micro" href="#about"><span class="circle"><svg class="down"><use href="#arrow"/></svg></span><span>Get to know me</span></a>
+        <div class="feature">
+          <button class="feature-label" aria-haspopup="dialog"><span></span><svg class="diagonal"><use href="#arrow"/></svg></button>
+          <div class="pager">
+            <div class="counter" aria-live="polite" aria-atomic="true"><span class="current">01</span><span class="track"><i></i></span><span class="total"></span></div>
+            <button class="circle" data-slide="-1" aria-label="Previous photograph"><svg class="back"><use href="#arrow"/></svg></button>
+            <button class="circle" data-slide="1" aria-label="Next photograph"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="chapter" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-index micro"><span>01 / 04</span><i></i><span>About me</span></div>
+        <div class="about-grid">
+          <div class="scrap reveal">
+            <div class="contact-print"></div>
+            <div class="portrait"></div>
+            <img loading="lazy" src="assets/images/butterfly.webp" alt="" class="cutout" width="510" height="510">
+            <svg><use href="#star"/></svg>
+          </div>
+          <div class="profile reveal">
+            <h2 id="about-title">About <em>Me</em></h2>
+            <div id="profile-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="activities" class="chapter" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-index micro"><span>02 / 04</span><i></i><span>Activities</span></div>
+        <div class="split">
+          <div class="reveal">
+            <h2 id="activities-title">After <em>School</em></h2>
+            <button class="expand-all micro" aria-pressed="false">Open all</button>
+          </div>
+          <div class="timeline reveal"></div>
+        </div>
+      </div>
+    </section>
+    <section id="portfolio" class="chapter paper" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-index micro"><span>03 / 04</span><i></i><span>Projects</span></div>
+        <div class="works-title reveal"><h2 id="portfolio-title">Things I’ve <em>Made</em></h2><svg aria-hidden="true"><use href="#star"/></svg></div>
+        <div class="projects"></div>
+      </div>
+    </section>
+    <section id="life" class="chapter" aria-labelledby="life-title">
+      <div class="container">
+        <div class="section-index micro"><span>04 / 04</span><i></i><span>My life</span></div>
+        <div class="album">
+          <div class="life-header reveal">
+            <h2 id="life-title">My <em>Life</em></h2>
+            <p></p>
+            <svg class="scribble" aria-hidden="true" viewBox="0 0 224 86" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 14C38 62 103 68 114 39C125 8 76 16 89 52C100 82 166 79 214 19M188 29Q205 25 216 16Q211 30 212 46"/>
+            </svg>
+          </div>
+          <div class="prints reveal"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a href="#home" class="footer-logo">Yunle <em>Li</em></a><svg><use href="#star"/></svg><a href="#home" aria-label="Back to top" class="scroll-link micro"><span>Back to top</span><span class="circle"><svg class="up"><use href="#arrow"/></svg></span></a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <button class="circle dismiss" aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
+      <div class="viewer-image">
+        <img class="full-image" src="assets/images/feedback.webp" alt="">
+        <div class="inspector" hidden></div>
+        <div class="image-tools">
+          <button class="circle" data-view="-1" aria-label="Previous photograph"><svg class="back"><use href="#arrow"/></svg></button>
+          <span class="micro" aria-live="polite"></span>
+          <button class="circle" data-view="1" aria-label="Next photograph"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="viewer-copy"><div class="micro viewer-type"></div><h3 id="viewer-title"></h3><div class="viewer-body"></div></div>
+    </div>
+  </dialog>
+  <div class="cursor" aria-hidden="true"><svg><use href="#star"/></svg></div>
+</body>
+</html>
