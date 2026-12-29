@@ -26,6 +26,7 @@
     <symbol id="arrow" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 16H28M18 6l10 10-10 10"/></symbol>
     <symbol id="close" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.4" d="m6 6 20 20M6 26 26 6"/></symbol>
     <symbol id="eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></g></symbol>
+    <symbol id="photo" viewBox="0 0 36 30"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M2 3H34V27H2ZM2 22L12 12L22 22L28 16L34 22"/><circle cx="24" cy="10" r="2.6"/></g></symbol>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <div class="intro" aria-hidden="true"><div><img src="assets/monogram.svg" alt=""><i></i></div></div>
@@ -35,7 +36,7 @@
       <nav id="navigation" aria-label="Main navigation">
         <a href="#home" aria-current="location">Home</a>
         <a href="#about">About me</a>
-        <a href="#activities">Activities</a>
+        <a href="#activities">After school</a>
         <a href="#portfolio">Projects</a>
         <a href="#life">My life</a>
       </nav>
@@ -100,14 +101,33 @@
     </section>
     <section id="activities" class="chapter" aria-labelledby="activities-title">
       <div class="container">
-        <div class="section-index micro"><span>02 / 04</span><i></i><span>Activities</span></div>
-        <div class="split">
-          <div class="reveal">
-            <h2 id="activities-title">After <em>School</em></h2>
-            <button class="expand-all micro" aria-pressed="false">Open all</button>
+        <div class="section-index micro"><span>02 / 04</span><i></i><span id="activities-title">After school</span></div>
+        <article class="rides" aria-labelledby="rides-title">
+          <div class="ride-feature reveal">
+            <div class="ride-caption">
+              <h2 id="rides-title">On two <em>wheels</em></h2>
+              <p></p>
+              <svg class="ride-sketch" aria-hidden="true" viewBox="0 0 320 88" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 58C57 87 118 19 83 24S76 86 165 53Q189 44 208 47" stroke-dasharray="4 6"/>
+                <g transform="rotate(-9 260 44)">
+                  <circle cx="234" cy="56" r="19"/><circle cx="291" cy="56" r="19"/>
+                  <path d="M234 56L249 32L281 29L259 56ZM259 56L246 23M239 23Q247 25 253 22M291 56L278 18L290 17C299 17 297 27 291 26M256 62L262 50H267"/>
+                  <circle cx="259" cy="56" r="4"/>
+                </g>
+                <use href="#star" fill="currentColor" stroke="none" width="14" height="14" x="187" y="21"/>
+              </svg>
+            </div>
+            <div class="ride-lead"></div>
           </div>
-          <div class="timeline reveal"></div>
-        </div>
+          <div class="photo-strip reveal"></div>
+        </article>
+        <article class="robotics" aria-labelledby="robotics-title" hidden>
+          <div class="robot-title reveal">
+            <h2 id="robotics-title">VEX <em>Robotics</em></h2>
+            <svg aria-hidden="true"><use href="#star"/></svg>
+          </div>
+          <div class="photo-strip reveal"></div>
+        </article>
       </div>
     </section>
     <section id="portfolio" class="chapter paper" aria-labelledby="portfolio-title">
@@ -115,6 +135,11 @@
         <div class="section-index micro"><span>03 / 04</span><i></i><span>Projects</span></div>
         <div class="works-title reveal"><h2 id="portfolio-title">Things I’ve <em>Made</em></h2><svg aria-hidden="true"><use href="#star"/></svg></div>
         <div class="projects"></div>
+        <div class="motion-prompts">
+          <h3>Try the mechanisms</h3>
+          <div><p>How slowly can Anne nod before she looks sleepy?</p><button class="meet micro" data-try="anne">Turn the crank ↗</button></div>
+          <div><p>Watch one petal as you move the ring. Which travels farther?</p><button class="meet micro" data-try="exhale">Slide the ring ↗</button></div>
+        </div>
       </div>
     </section>
     <section id="life" class="chapter" aria-labelledby="life-title">
@@ -130,6 +155,18 @@
           </div>
           <div class="prints reveal"></div>
         </div>
+      </div>
+    </section>
+    <section id="look-closer" class="close-study" aria-labelledby="study-title">
+      <div class="container study-grid">
+        <div class="study-copy">
+          <p class="micro">Inside Feedback</p>
+          <h2 id="study-title">Look <em>closer.</em></h2>
+          <p class="study-intro">If you could step inside my miniature house, what would catch your eye first?</p>
+          <div class="study-controls" role="group" aria-label="Choose a detail"></div>
+          <p class="study-note" aria-live="polite"></p>
+        </div>
+        <figure class="study-image"><img loading="lazy" alt=""></figure>
       </div>
     </section>
   </main>

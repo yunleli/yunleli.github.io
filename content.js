@@ -1,4 +1,4 @@
-// Photographs go in assets/images. A photo can belong to more than one album.
+// Photographs go in assets/images.
 const nightRide = {
   photo: "night-ride.jpg", title: "Night ride",
   alt: "Yunle on a white road bike under a row of streetlights and red lanterns at night.",
@@ -19,39 +19,11 @@ const yunle = {
     { index: 1, caption: "The House" },
     { index: 2, caption: "The Pool" }
   ],
-  activities: [
-    {
-      scene: "On two wheels", title: "Where’s that click coming from?",
-      photos: [nightRide],
-      text: "I started with Park Tool guides and the gears on my own bike. Now I help other riders by the side of the road, too. You know that little click, click, click with every turn of the pedals? So satisfying when it finally stops."
-    },
-    {
-      scene: "DreamBuild", title: "Let’s make something",
-      photos: [],
-      text: "I helped start DreamBuild so kids in rural communities could try building things themselves. I like the part of a workshop when you can put down the instructions and see what happens if you change one little thing."
-    },
-    {
-      scene: "Between robot matches", title: "Wait, what did we change?",
-      photos: [],
-      text: "On our VEX team, I helped get the robot working again between matches. I also wrote down what we’d tried. It’s surprisingly easy to forget which version of your own robot you’re looking at."
-    },
-    {
-      scene: "At school", title: "Draw me a bad day",
-      photos: [],
-      text: "What would a map of your worries look like? I organized a workshop with our sociology club where we drew lines from the things stressing us out to the feelings that came with them. What would you put in the middle?"
-    },
-    {
-      scene: "At my workbench", title: "Follow a petal",
-      photos: [], project: "exhale",
-      text: "I built a hands-on lesson around a flower lamp I made. Here’s the puzzle. You slide one ring and all six petals open. Can you follow the movement from your fingers to the tip of a single petal?"
-    },
-    {
-      scene: "Behind the scenes", title: "A flower worth writing about",
-      photos: [],
-      text: "This one’s a real flower. I helped edit a series of posts about protecting the Tianshan snow lotus. How do you get someone who’s never seen this plant to care about it? That was the fun part of editing."
-    },
-    // Entries appear in the timeline when both title and text are present.
+  rideIntro: "That’s me in white. How come I’m the one on a bike and the trees look like they’re going faster?",
+  rides: [
+    nightRide,
   ],
+  robotics: [],
   projects: [
     {
       title: "Feedback", category: "Installation art",
@@ -115,8 +87,11 @@ const yunle = {
       credit: "Made with guidance from Professor Fumin Wang at Xi’an Jiaotong University."
     }
   ],
-  lifeIntro: "That’s me in white. How come I’m the one on a bike and the trees look like they’re going faster?",
-  diary: [
-    nightRide,
-  ]
+  feedbackDetails: [
+    { label:"The window", photo:"light.webp", alt:"Pink light shines through the small window behind branches.", note:"The pink window is small enough to cover with a thumb. Cover it, and the iron house looks almost sealed. Let the light back in, and the chains are still there. I wanted both to fit in one glance. Remembering the tenderness in a home can make it harder to speak about a hurt that happened there. Both memories deserve to be believed." },
+    { label:"The stones", photo:"stones.webp", alt:"Colored stones spill over the edge of the doorway.", note:"The stones spill across the threshold in both directions, depending on where your eye begins. Follow them out and the house gets smaller. Follow them back and you approach the same door with the pool still fresh in your mind. That second journey is one way to read the title, Feedback. A child who has begun to understand their own feelings may have something to say that changes how a parent sees the house, too." },
+    { label:"The horse", photo:"pool.webp", alt:"A tiny rocking horse stands beneath two street lamps in the blue pool.", note:"A rocking horse can move for a long time and still be in exactly the same place. Beneath the two street lamps, that ordinary fact about a toy takes on a different feeling. It makes me think of turning a family argument over in your head, reaching the same painful sentence each time. From beside the horse you can look up and see the lit window. The first small change available here is where you look." }
+  ],
+  lifeIntro: "",
+  diary: []
 };

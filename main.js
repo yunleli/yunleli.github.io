@@ -5,8 +5,19 @@ const pad = number => String(number).padStart(2, '0');
 const imageURL = file => 'assets/images/' + file;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = $('#home'), menu = $('.menu'), masthead = $('.masthead'), viewer = $('#viewer');
+const photoEntries=yunle.diary.filter(entry=>entry.photo);
+if(!photoEntries.length){
+  $('#life').remove();
+  $('#navigation a[href="#life"]').remove();
+  // Keep old links to the night ride working after moving it to After school.
+  $('#activities .container').id='life';
+}
 const navLinks = $$('#navigation a');
 const sections = navLinks.map(a => $(a.hash));
+const chapters = $$('.chapter');
+chapters.forEach((section,i)=>{
+  $('.section-index span',section).textContent=pad(i+1)+' / '+pad(chapters.length);
+});
 const activeWork = yunle.projects[0];
 let slide = 0, viewing = null, frame = 0;
 function element(type, className, text) {
@@ -87,66 +98,40 @@ function projects() {
   }));
 }
 
-function timeline(){
-  const all=$('.expand-all');
-  const items=yunle.activities.filter(row=>row.title && row.text).map((row,i)=>{
-    const item=element('article','event');
-    const toggle=element('button','event-toggle');
-    toggle.append(element('span','micro',row.scene),element('span','event-title',row.title),element('i'));
-    const body=element('div','event-body');
-    body.id='activity-'+i;
-    const inner=element('div');
-    inner.append(element('p','',row.text));
-    const photos=(row.photos||[]).filter(entry=>entry.photo);
-    if(photos.length){
-      const gallery=element('div','activity-gallery');
-      photos.forEach((entry,index)=>{
-        const button=element('button','activity-photo');
-        button.setAttribute('aria-haspopup','dialog');
-        button.append(thumbnail(entry.photo,entry.alt||entry.title),element('span','',entry.title),icon('arrow','diagonal'));
-        button.addEventListener('click',()=>showViewer(null,index,photos,row.scene));
-        gallery.append(button);
-      });
-      inner.append(gallery);
+// Empty spaces belong to the working layout only. The viewer skips them.
+function afterSchool(){
+  const showSlots=$('#activities').hasAttribute('data-show-slots');
+  $('.ride-caption p').textContent=yunle.rideIntro;
+  function album(root,entries){
+    const photos=entries.filter(entry=>entry.photo);
+    const strip=$('.photo-strip',root);
+    const lead=$('.ride-lead',root);
+    const title=$('h2',root).textContent;
+    for(const entry of entries){
+      if(!entry.photo && !showSlots)continue;
+      const item=element(entry.photo?'button':'div',entry.photo?'snapshot':'photo-slot');
+      const caption=element('span','photo-label',entry.title);
+      if(entry.photo){
+        item.setAttribute('aria-haspopup','dialog');
+        item.append(thumbnail(entry.photo,entry.alt||entry.title));
+        caption.append(icon('arrow','diagonal'));
+        item.addEventListener('click',()=>showViewer(null,photos.indexOf(entry),photos,title));
+      }else{
+        const placeholder=element('span','slot-frame micro','Photo to add');
+        placeholder.prepend(icon('photo'));
+        item.append(placeholder);
+      }
+      item.append(caption);
+      (lead && !lead.childElementCount ? lead : strip).append(item);
     }
-    const related=row.project && yunle.projects.find(it=>it.id===row.project);
-    if(related){
-      const link=element('button','event-link meet micro','Explore '+related.title);
-      link.setAttribute('aria-haspopup','dialog');
-      link.append(icon('arrow','diagonal'));
-      link.addEventListener('click',()=>showViewer(related));
-      inner.append(link);
-    }
-    body.append(inner);
-    toggle.setAttribute('aria-controls',body.id);
-    item.append(toggle,body);
-    toggle.addEventListener('click',()=>{
-      expand(item,!item.classList.contains('open'));
-      updateAll();
-    });
-    expand(item,i===0);
-    return item;
-  });
-  function updateAll(){
-    const open=items.every(item=>item.classList.contains('open'));
-    all.setAttribute('aria-pressed',String(open));
-    all.textContent=open?'Close all':'Open all';
+    strip.hidden=!strip.childElementCount;
+    root.hidden=strip.hidden && !lead?.childElementCount;
   }
-  all.addEventListener('click',()=>{
-    const open=all.getAttribute('aria-pressed')!=='true';
-    items.forEach(item=>expand(item,open));
-    updateAll();
-  });
-  $('.timeline').replaceChildren(...items);
+  album($('.rides'),yunle.rides);
+  album($('.robotics'),yunle.robotics);
 }
-function expand(item,open){
-  item.classList.toggle('open',open);
-  $('button',item).setAttribute('aria-expanded',String(open));
-  $('.event-body',item).inert=!open;
-  $('.event-body',item).setAttribute('aria-hidden',String(!open));
-}
-const photoEntries=yunle.diary.filter(entry=>entry.photo);
 function diary(){
+  if(!photoEntries.length)return;
   $('.life-header p').textContent=yunle.lifeIntro;
   $('.album').classList.toggle('single',photoEntries.length===1);
   $('.prints').replaceChildren(...photoEntries.map((entry,index)=>{
@@ -387,10 +372,6 @@ menu.addEventListener('click',()=>{
 });
 $$('.masthead a').forEach(a=>a.addEventListener('click',()=>{
   setMenu(false);
-  // Settle any changing row heights before the browser measures the anchor.
-  for(const transition of $('.timeline').getAnimations({subtree:true})){
-    if(transition.transitionProperty==='grid-template-rows') transition.finish();
-  }
 }));
 masthead.addEventListener('focusout',e=>{if(e.relatedTarget && !masthead.contains(e.relatedTarget)) setMenu(false);});
 matchMedia('(max-width:900px)').addEventListener('change',()=>setMenu(false));
@@ -410,7 +391,29 @@ const reveal = new IntersectionObserver(entries=>{
 $('.subtitle').textContent=yunle.introduction;
 changeSlide(0);
 profile();
-timeline();
+function feedbackStudy(){
+  const controls=$('.study-controls');
+  const image=$('.study-image img');
+  const buttons=yunle.feedbackDetails.map(detail=>{
+    const button=element('button','',detail.label);
+    button.addEventListener('click',()=>{
+      for(const other of controls.children)other.setAttribute('aria-pressed',String(other===button));
+      image.src=imageURL(detail.photo);
+      image.alt=detail.alt;
+      $('.study-note').textContent=detail.note;
+    });
+    return button;
+  });
+  controls.append(...buttons);
+  buttons[0].click();
+}
+feedbackStudy();
+for(const button of $$('[data-try]')){
+  const project=yunle.projects.find(item=>item.id===button.dataset.try);
+  button.setAttribute('aria-haspopup','dialog');
+  button.addEventListener('click',()=>showViewer(project));
+}
+afterSchool();
 projects();
 diary();
 // A project link opens the same viewer as its card.
