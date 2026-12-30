@@ -22,8 +22,15 @@ const yunle = {
   rideIntro: "That’s me in white. How come I’m the one on a bike and the trees look like they’re going faster?",
   rides: [
     nightRide,
+    { photo:"", title:"On the road", alt:"", note:"" },
+    { photo:"", title:"Along the way", alt:"", note:"" },
+    { photo:"", title:"A roadside fix", alt:"", note:"" }
   ],
-  robotics: [],
+  robotics: [
+    { photo:"", title:"The build", alt:"", note:"" },
+    { photo:"", title:"A failed test", alt:"", note:"" },
+    { photo:"", title:"Trying again", alt:"", note:"" }
+  ],
   projects: [
     {
       title: "Feedback", category: "Installation art",
