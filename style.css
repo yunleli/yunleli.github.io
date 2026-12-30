@@ -469,7 +469,7 @@ dialog::backdrop{background:#0b0710df;backdrop-filter:blur(14px)}
 .slot-frame{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border:1px dashed #eec8db52;background:#f5bfd708;color:#ceaebf}
 .slot-frame svg{width:32px;height:27px}
 .robotics{margin-top:clamp(65px,8vw,145px);border-top:1px solid var(--hair);padding-top:clamp(45px,5vw,90px)}
-.robot-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(35px,4.5vw,90px)}
+.robot-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .robot-title h2{font-size:clamp(64px,7.1vw,132px)}
 .robot-title svg{width:4vw;height:4vw;color:var(--petal)}
 @media(hover:hover){
@@ -632,3 +632,21 @@ dialog::backdrop{background:#0b0710df;backdrop-filter:blur(14px)}
 .motion-prompts p{max-width:31ch}
 .motion-prompts .meet{color:#743858;margin-top:8px}
 @media(max-width:700px){.motion-prompts{grid-template-columns:1fr;gap:24px;margin-top:50px;padding-top:30px}}
+
+/* Team 666X engineering notebook */
+.robot-title p{color:var(--petal);line-height:1.9;text-align:right}
+.robotics .photo-strip{align-items:stretch}
+.robotics .snapshot{display:flex;flex-direction:column;align-items:stretch}
+.robotics .snapshot img{aspect-ratio:3/4;object-fit:contain;background:#fff}
+.notebook-summary{display:block;font-size:clamp(14px,1.05vw,18px);line-height:1.55;padding:2% 1% 4%;color:#523f49}
+.notebook-view .viewer-image{padding-bottom:66px}
+.notebook-view .full-image{max-height:60svh;aspect-ratio:3/4}
+.notebook-view .image-tools{padding:10px 0}
+@media(max-width:700px){
+  .robot-title{align-items:flex-start;flex-direction:column}
+  .robot-title p{text-align:left}
+  .robotics .photo-strip{grid-template-columns:1fr;gap:28px}
+  .robotics .photo-label{font-size:28px;padding:5% 1% 1%}
+}
+
+.notebook-intro{max-width:62ch;margin-bottom:clamp(28px,3.4vw,60px);font-size:clamp(16px,1.32vw,22px);line-height:1.7;color:#e4d7df}

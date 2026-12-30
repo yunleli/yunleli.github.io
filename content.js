@@ -27,9 +27,24 @@ const yunle = {
     { photo:"", title:"A roadside fix", alt:"", note:"" }
   ],
   robotics: [
-    { photo:"", title:"The build", alt:"", note:"" },
-    { photo:"", title:"A failed test", alt:"", note:"" },
-    { photo:"", title:"Trying again", alt:"", note:"" }
+    {
+      photo:"vex-151.webp", title:"The handoff",
+      alt:"Team 666X’s side view of the first ring intake, showing the wheels and chain.",
+      summary:"One set of wheels picked up the ring. Could it pass the ring on?",
+      note:"Our first intake could pick up a ring and still get it stuck. Sometimes it slipped into the gap between the rubber wheels and the track. We added a second set of wheels to catch the ring halfway up."
+    },
+    {
+      photo:"vex-161.webp", title:"A missed grip",
+      alt:"A handwritten test note about the tilted ring and the fixed position of the upper wheels.",
+      summary:"A guide kept the ring on course, but the wheels still lost contact.",
+      note:"When a ring tilted, the upper wheels could barely touch it. We added a guide along the side to steady it. The ring still stalled. After several tests, we traced the problem to the gap between the ring and the fixed wheels."
+    },
+    {
+      photo:"vex-152.webp", title:"Room to move",
+      alt:"Front view of the second intake design, with the path of the ring between the wheels.",
+      summary:"What if the wheels could move to meet the ring?",
+      note:"We proposed mounting the upper wheels on a movable linkage driven by a small motor. The idea was to keep the rubber in contact with the ring even as its angle changed. The next thing to watch was the exact moment the upper wheels took over."
+    }
   ],
   projects: [
     {

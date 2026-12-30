@@ -122,6 +122,7 @@ function afterSchool(){
         item.append(placeholder);
       }
       item.append(caption);
+      if(entry.summary)item.append(element('span','notebook-summary',entry.summary));
       (lead && !lead.childElementCount ? lead : strip).append(item);
     }
     strip.hidden=!strip.childElementCount;
@@ -310,6 +311,7 @@ function showViewer(project, start=0, photos=photoEntries, title='My life') {
   galleryEntries=photos;
   galleryTitle=title;
   viewer.classList.toggle('photo-view',!project);
+  viewer.classList.toggle('notebook-view',!project && photos.some(entry=>entry.summary));
   const model=!!project?.diagrams;
   $('.inspector').hidden=!model;
   $('.full-image').hidden=model;

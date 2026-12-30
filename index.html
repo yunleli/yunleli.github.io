@@ -11,14 +11,14 @@
   <link rel="preload" as="image" href="assets/images/feedback.webp" fetchpriority="high">
   <link rel="preload" as="font" href="assets/fonts/bodoni.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/cormorant-i.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="content.js?v=slots1"></script>
+  <link rel="stylesheet" href="style.css?v=666x1">
+  <script defer src="content.js?v=666x1"></script>
   <script defer src="assets/exhale.js"></script>
   <script defer src="assets/anne.js"></script>
   <script defer src="model-view.js"></script>
   <script defer src="flower.js"></script>
   <script defer src="anne.js"></script>
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=666x1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -121,11 +121,12 @@
           </div>
           <div class="photo-strip reveal"></div>
         </article>
-        <article class="robotics" aria-labelledby="robotics-title" hidden>
+        <article class="robotics" id="vex" aria-labelledby="robotics-title" hidden>
           <div class="robot-title reveal">
             <h2 id="robotics-title">VEX <em>Robotics</em></h2>
-            <svg aria-hidden="true"><use href="#star"/></svg>
+            <p class="micro">Team 666X · High Stakes</p>
           </div>
+          <p class="notebook-intro reveal">I wrote our team’s entire engineering notebook. These three pages follow one stubborn question. Why did a ring sometimes stop halfway up our robot?</p>
           <div class="photo-strip reveal"></div>
         </article>
       </div>
