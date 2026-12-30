@@ -30,20 +30,20 @@ const yunle = {
     {
       photo:"vex-151.webp", title:"The handoff",
       alt:"Team 666X’s side view of the first ring intake, showing the wheels and chain.",
-      summary:"One set of wheels picked up the ring. Could it pass the ring on?",
-      note:"Our first intake could pick up a ring and still get it stuck. Sometimes it slipped into the gap between the rubber wheels and the track. We added a second set of wheels to catch the ring halfway up."
+      summary:"We built a second row of rubber wheels to catch the ring halfway up.",
+      note:"The front wheels pressed down too hard on the ring. The heavy U-shaped bracket holding the axle was part of the problem. We swapped it for a lighter L-shaped aluminum piece, cut holes in two PVC plates to fit a bearing, and ran the axle through it. With less weight on the ring, the front wheels spun more freely."
     },
     {
       photo:"vex-161.webp", title:"A missed grip",
       alt:"A handwritten test note about the tilted ring and the fixed position of the upper wheels.",
-      summary:"A guide kept the ring on course, but the wheels still lost contact.",
-      note:"When a ring tilted, the upper wheels could barely touch it. We added a guide along the side to steady it. The ring still stalled. After several tests, we traced the problem to the gap between the ring and the fixed wheels."
+      summary:"We added a side guide. The ring stayed on course and still got stuck.",
+      note:"This is the page where I wrote down why the guide fell short. The upper wheels were bolted in one position. If a ring tipped even slightly, a gap opened up between the rubber and the ring. The wheels could keep spinning while the ring sat still."
     },
     {
       photo:"vex-152.webp", title:"Room to move",
       alt:"Front view of the second intake design, with the path of the ring between the wheels.",
-      summary:"What if the wheels could move to meet the ring?",
-      note:"We proposed mounting the upper wheels on a movable linkage driven by a small motor. The idea was to keep the rubber in contact with the ring even as its angle changed. The next thing to watch was the exact moment the upper wheels took over."
+      summary:"What if the upper wheels could move to meet a tilted ring?",
+      note:"In this front view, look at the space between the two upper wheels. We proposed a way to change that gap with a small motor and a geared linkage. The test I’d want to run is to feed the same ring in flat, then at an angle, and watch when the upper wheels start to grip."
     }
   ],
   projects: [

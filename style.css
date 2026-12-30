@@ -649,4 +649,5 @@ dialog::backdrop{background:#0b0710df;backdrop-filter:blur(14px)}
   .robotics .photo-label{font-size:28px;padding:5% 1% 1%}
 }
 
-.notebook-intro{max-width:62ch;margin-bottom:clamp(28px,3.4vw,60px);font-size:clamp(16px,1.32vw,22px);line-height:1.7;color:#e4d7df}
+.notebook-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-bottom:clamp(28px,3.4vw,60px);font-size:clamp(16px,1.32vw,22px);line-height:1.7;color:#e4d7df}
+@media(max-width:800px){.notebook-intro{grid-template-columns:1fr;gap:1em}}
