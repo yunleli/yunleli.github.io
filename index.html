@@ -11,14 +11,14 @@
   <link rel="preload" as="image" href="assets/images/feedback.webp" fetchpriority="high">
   <link rel="preload" as="font" href="assets/fonts/bodoni.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/cormorant-i.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=666x2">
-  <script defer src="content.js?v=666x2"></script>
+  <link rel="stylesheet" href="style.css?v=studio1">
+  <script defer src="content.js?v=studio1"></script>
   <script defer src="assets/exhale.js"></script>
   <script defer src="assets/anne.js"></script>
-  <script defer src="model-view.js"></script>
+  <script defer src="model-view.js?v=studio1"></script>
   <script defer src="flower.js"></script>
   <script defer src="anne.js"></script>
-  <script defer src="main.js?v=666x2"></script>
+  <script defer src="main.js?v=studio1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +38,7 @@
         <a href="#about">About me</a>
         <a href="#activities">After school</a>
         <a href="#portfolio">Projects</a>
+        <a href="#workbench">Workbench</a>
         <a href="#life">My life</a>
       </nav>
       <div class="tools">
@@ -130,6 +131,10 @@
             <p>I wrote our team’s entire engineering notebook and drew the robot by hand. Some pages show the whole machine. On others, I zoomed in until a single chain filled most of the page. Drawing each link around the sprockets helped me follow the motion from the motor all the way to the wheels.</p>
             <p>One of the trickiest parts we built was the intake, the mechanism that picks up rings. We could get a ring off the floor, but sometimes it would stop halfway up. I drew the intake from the side to show the climb and from the front to show the space a ring had to squeeze through.</p>
           </div>
+          <div class="notebook-tabs reveal" role="group" aria-label="Notebook pages">
+            <button aria-pressed="true">Intake tests</button>
+            <button aria-pressed="false">Hand drawings</button>
+          </div>
           <div class="photo-strip reveal"></div>
         </article>
       </div>
@@ -139,10 +144,22 @@
         <div class="section-index micro"><span>03 / 04</span><i></i><span>Projects</span></div>
         <div class="works-title reveal"><h2 id="portfolio-title">Things I’ve <em>Made</em></h2><svg aria-hidden="true"><use href="#star"/></svg></div>
         <div class="projects"></div>
-        <div class="motion-prompts">
-          <h3>Try the mechanisms</h3>
-          <div><p>How slowly can Anne nod before she looks sleepy?</p><button class="meet micro" data-try="anne">Turn the crank ↗</button></div>
-          <div><p>Watch one petal as you move the ring. Which travels farther?</p><button class="meet micro" data-try="exhale">Slide the ring ↗</button></div>
+      </div>
+    </section>
+    <section id="workbench" class="chapter" aria-labelledby="bench-title">
+      <div class="container">
+        <div class="section-index micro"><span>04 / 04</span><i></i><span>Workbench</span></div>
+        <div class="bench-grid reveal">
+          <div class="bench-copy">
+            <h2 id="bench-title">Small <em>gestures</em></h2>
+            <div class="bench-tabs" role="group" aria-label="Choose a mechanism">
+              <button aria-pressed="true">Anne</button>
+              <button aria-pressed="false">Exhale</button>
+            </div>
+            <div aria-live="polite" class="bench-notes"></div>
+            <button class="meet micro bench-detail" aria-haspopup="dialog">Explore the parts ↗</button>
+          </div>
+          <div class="bench-stage"></div>
         </div>
       </div>
     </section>
@@ -169,6 +186,7 @@
           <p class="study-intro">If you could step inside my miniature house, what would catch your eye first?</p>
           <div class="study-controls" role="group" aria-label="Choose a detail"></div>
           <p class="study-note" aria-live="polite"></p>
+          <button class="meet micro see-whole" aria-haspopup="dialog">See the whole installation ↗</button>
         </div>
         <figure class="study-image"><img loading="lazy" alt=""></figure>
       </div>

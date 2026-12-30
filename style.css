@@ -627,11 +627,6 @@ dialog::backdrop{background:#0b0710df;backdrop-filter:blur(14px)}
   .study-note{order:5;margin-top:16px;min-height:7em}
 }
 
-.motion-prompts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5%;border-top:1px solid var(--hair);margin-top:8vw;padding-top:3vw}
-.motion-prompts h3{font:500 clamp(32px,3.2vw,60px)/1.05 var(--serif)}
-.motion-prompts p{max-width:31ch}
-.motion-prompts .meet{color:#743858;margin-top:8px}
-@media(max-width:700px){.motion-prompts{grid-template-columns:1fr;gap:24px;margin-top:50px;padding-top:30px}}
 
 /* Team 666X engineering notebook */
 .robot-title p{color:var(--petal);line-height:1.9;text-align:right}
@@ -651,3 +646,40 @@ dialog::backdrop{background:#0b0710df;backdrop-filter:blur(14px)}
 
 .notebook-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-bottom:clamp(28px,3.4vw,60px);font-size:clamp(16px,1.32vw,22px);line-height:1.7;color:#e4d7df}
 @media(max-width:800px){.notebook-intro{grid-template-columns:1fr;gap:1em}}
+
+/* Drawing archive and interactive workbench */
+.notebook-tabs,.bench-tabs{display:flex;gap:clamp(20px,2.6vw,52px);border-bottom:1px solid var(--hair)}
+.notebook-tabs{margin-bottom:clamp(26px,3vw,56px)}
+.notebook-tabs button,.bench-tabs button{min-height:48px;padding:0 0 10px;border-bottom:2px solid transparent;color:#d5c4d1;font:500 clamp(22px,2vw,36px)/1.25 var(--serif)}
+.notebook-tabs button[aria-pressed=true],.bench-tabs button[aria-pressed=true]{color:var(--petal);border-color:currentColor}
+.notebook-tabs button:hover,.bench-tabs button:hover{color:white}
+#workbench{background:radial-gradient(ellipse at 15% 45%,#362036,transparent 58%),linear-gradient(#120e18,#19131a);padding-block:clamp(52px,6vw,110px)}
+.bench-grid{display:grid;grid-template-columns:39% 55%;gap:6%;align-items:center}
+.bench-copy h2{font-size:clamp(74px,7.9vw,150px);line-height:.88}
+.bench-copy em{display:block;margin-left:.38em}
+.bench-tabs{margin-top:clamp(32px,3.4vw,72px)}
+.bench-notes h3{font:500 clamp(27px,2.35vw,42px)/1.13 var(--serif);letter-spacing:-.025em;margin:25px 0 14px}
+.bench-notes p{font-size:clamp(15px,1.08vw,19px);line-height:1.72;color:#deceda;max-width:44ch}
+.bench-notes p+p{margin-top:12px}
+.bench-stage{position:relative;min-width:0}
+.bench-stage .motion-panel{height:clamp(490px,45vw,790px)}
+.bench-stage .motion-stage{touch-action:pan-y}
+.bench-stage .motion-controls{padding-inline:0}
+.bench-stage .model-thumb{width:100%}
+.bench-stage .model-thumb img{position:absolute;max-width:none;width:105%;left:-3.4%;top:-26.6%}
+.bench-stage .model-thumb.anne img{width:142%;left:-18.2%;top:-71.15%}
+.study-note{min-height:0}
+@media(max-width:800px){
+  .bench-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .bench-copy{display:contents}
+  .bench-copy h2{font-size:clamp(46px,12.8vw,98px)}
+  .bench-copy em{display:inline;margin:0}
+  .bench-tabs{margin:22px 0 16px}
+  .bench-stage{order:1}
+  .bench-notes{order:2}
+  .bench-detail{order:3;align-self:flex-start}
+  .bench-stage .motion-panel{height:clamp(380px,104vw,610px)}
+  .bench-stage .motion-controls{padding-inline:0}
+  .bench-notes p{max-width:58ch}
+  .notebook-tabs button{font-size:clamp(19px,5.5vw,28px)}
+}

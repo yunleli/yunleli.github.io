@@ -149,7 +149,7 @@ const modelView=(()=>{
   // Keep the GPU buffers across visits. Each dialog owns its controls and its animation clock.
   const displays=new WeakMap();
   const clamp=(x,low,high)=>Math.max(low,Math.min(high,x));
-  function mount(host,model){
+  function mount(host,model,inline=false){
     const {lamp}=model;
     if(!displays.has(model)){
       const surface=element('canvas',lamp?'flower-canvas':'anne-canvas');
@@ -199,7 +199,7 @@ const modelView=(()=>{
         extra.textContent=rear?'Front view':'Rear view';
         extra.setAttribute('aria-pressed',String(rear));
       }
-      if(viewer.open)paint(amount,yaw,pitch);
+      if(inline || viewer.open)paint(amount,yaw,pitch);
     };
     function stop(){
       direction=velocity=turnsLeft=wait=0;
@@ -213,7 +213,7 @@ const modelView=(()=>{
     }
     function tick(now){
       request=0;
-      if(panel.hidden||!viewer.open||document.hidden)return;
+      if(panel.hidden||(!inline && !viewer.open)||document.hidden)return;
       const dt=clamp((now-lastTime)/1000,0,.07);
       lastTime=now;
       if(camera){
@@ -344,7 +344,7 @@ const modelView=(()=>{
       else if(direction||camera)schedule();
     }
     document.addEventListener('visibilitychange',visibility);
-    viewer.addEventListener('close',()=>{
+    if(!inline)viewer.addEventListener('close',()=>{
       pause();
       resize.disconnect();
       document.removeEventListener('visibilitychange',visibility);

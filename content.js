@@ -46,6 +46,26 @@ const yunle = {
       note:"In this front view, look at the space between the two upper wheels. We proposed a way to change that gap with a small motor and a geared linkage. The test I’d want to run is to feed the same ring in flat, then at an angle, and watch when the upper wheels start to grip."
     }
   ],
+  drawings: [
+    {
+      photo:"vex-51.webp", title:"The whole robot",
+      alt:"A three-quarter pencil drawing of our second robot, with a sloping intake and a rectangular chassis.",
+      summary:"Start at the front roller and follow the diagonal up through the frame.",
+      note:"Page 51 · Our second robot. Try covering the top half of my drawing. The base looks like a simple rectangle. Uncover the rest and you can see how much machinery has to fit above it, with a clear path left for the rings."
+    },
+    {
+      photo:"vex-153.webp", title:"Link by link",
+      alt:"My drawing of the intake chain passing around two sprockets.",
+      summary:"A whole page for the part I could barely fit into the first sketch.",
+      note:"Page 153 · The final intake. Along the straight run, every link sits at the same angle. At the top, each one turns a little around its pin. Drawing that curve one link at a time helped me see how a chain made of rigid pieces can bend."
+    },
+    {
+      photo:"vex-196.webp", title:"Off the ground",
+      alt:"The first hanging mechanism sketched against the ladder, with its rails marked in red.",
+      summary:"The ladder stays still. Which parts of the robot can pivot?",
+      note:"Page 196 · Our first design for hanging from the ladder. I used color to separate the long rails from the smaller parts around them. Find the little circles at the ends of the bars. Those pivot points are where I start when I try to picture the drawing in motion."
+    }
+  ],
   projects: [
     {
       title: "Feedback", category: "Installation art",

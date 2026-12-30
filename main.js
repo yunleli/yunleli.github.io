@@ -105,6 +105,7 @@ function afterSchool(){
   function album(root,entries){
     const photos=entries.filter(entry=>entry.photo);
     const strip=$('.photo-strip',root);
+    strip.replaceChildren();
     const lead=$('.ride-lead',root);
     const title=$('h2',root).textContent;
     for(const entry of entries){
@@ -129,7 +130,13 @@ function afterSchool(){
     root.hidden=strip.hidden && !lead?.childElementCount;
   }
   album($('.rides'),yunle.rides);
-  album($('.robotics'),yunle.robotics);
+  const robot=$('.robotics');
+  const tabs=$$('.notebook-tabs button',robot);
+  tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{
+    tabs.forEach(button=>button.setAttribute('aria-pressed',String(button===tab)));
+    album(robot,index===0 ? yunle.robotics : yunle.drawings);
+  }));
+  album(robot,yunle.robotics);
 }
 function diary(){
   if(!photoEntries.length)return;
@@ -318,7 +325,7 @@ function showViewer(project, start=0, photos=photoEntries, title='My life') {
   $('.image-tools').hidden=model || (project?.images || photos).length<2;
   if(model){
     const hasMotion=projectViews(project);
-    if(hasMotion) start=2;
+    if(hasMotion && start===0) start=2;
   }
   else $('.inspector').replaceChildren();
   changeFrame(start);
@@ -410,11 +417,66 @@ function feedbackStudy(){
   buttons[0].click();
 }
 feedbackStudy();
-for(const button of $$('[data-try]')){
-  const project=yunle.projects.find(item=>item.id===button.dataset.try);
-  button.setAttribute('aria-haspopup','dialog');
-  button.addEventListener('click',()=>showViewer(project));
+$('.see-whole').addEventListener('click',()=>showViewer(activeWork));
+
+function workbench(){
+  const host=$('.bench-stage');
+  const buttons=$$('.bench-tabs button');
+  const models=[
+    {
+      id:'anne', model:anneModel,
+      question:'When does a nod look sleepy?',
+      note:'Move the slider through one turn, first quickly and then very slowly. The head travels the same distance both times. I love how much the timing changes the greeting.',
+      detail:'Switch to the rear view and watch the tail. Two cams share one shaft, a quarter turn apart.'
+    },
+    {
+      id:'exhale', model:exhaleModel,
+      question:'How far does a petal travel?',
+      note:'Watch the tip of one petal as you pull the orange ring down. Your hand moves in a straight line. The tip sweeps out a much wider arc.',
+      detail:'Six short arms connect the ring to six hinges. Rotate the lamp to see the arms tucked under the petals.'
+    }
+  ];
+  let selected=0, visible=false;
+  function display(){
+    const item=models[selected];
+    if(!visible || viewer.open){
+      item.activate?.(false);
+      return;
+    }
+    if(!item.activate){
+      // Give the inline model its own canvas so opening the dialog never moves it.
+      const activate=modelView.mount(host,{...item.model},true);
+      if(activate)item.activate=activate;
+      else{
+        const fallback=element('button','work-image model-thumb '+item.id);
+        fallback.append(thumbnail(...item.project.diagrams[0]));
+        fallback.addEventListener('click',()=>showViewer(item.project));
+        host.append(fallback);
+        item.activate=active=>{fallback.hidden=!active;};
+      }
+    }
+    item.activate(true);
+  }
+  function choose(index){
+    models[selected].activate?.(false);
+    selected=index;
+    const item=models[index];
+    item.project=yunle.projects.find(project=>project.id===item.id);
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    $('.bench-notes').replaceChildren(element('h3','',item.question),element('p','',item.note),element('p','',item.detail));
+    display();
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>choose(index)));
+  $('.bench-detail').addEventListener('click',()=>showViewer(models[selected].project,1));
+  choose(0);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    display();
+  }).observe(host);
+  viewer.addEventListener('close',display);
+  new MutationObserver(()=>{if(viewer.open)display();}).observe(viewer,{attributes:true,attributeFilter:['open']});
 }
+workbench();
 afterSchool();
 projects();
 diary();
